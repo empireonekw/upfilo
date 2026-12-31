@@ -7,14 +7,14 @@ import { Photo, PhotoFrame, PhotoNote, PhotoShade } from "@/components/Photo";
 import { PriceExplorer } from "@/components/PriceExplorer";
 import { Studio } from "@/components/Studio";
 import { Title } from "@/components/Title";
-import { usd } from "@/lib/packages";
+import { prices, usd } from "@/lib/packages";
 import { homeFaqs } from "@/lib/services";
 import { getState, stateGuides } from "@/lib/states";
 
 const agentPoints: { icon: IconName; title: string; text: string }[] = [
   { icon: "pin", title: "An address in your state", text: "Every LLC needs an agent where it is registered. The first year is in every package." },
   { icon: "mail", title: "Notices passed to you", text: "Legal and state mail goes to the agent, so it doesn't arrive at your home." },
-  { icon: "repeat", title: "A price that stays visible", text: "The agent renews at $50 a year. We remind you first, and you can change agent." },
+  { icon: "repeat", title: "A price that stays visible", text: `The agent renews at ${usd(prices.agentYear)} a year. We remind you first, and you can change agent.` },
 ];
 
 const phases = [

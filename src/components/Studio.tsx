@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { packages, usd, yearlyRenewal } from "@/lib/packages";
+import { packages, prices, usd, yearlyRenewal } from "@/lib/packages";
 import { getState, stateGuides } from "@/lib/states";
 import { Icon, type IconName } from "./Icon";
 import { useTween } from "./useTween";
@@ -42,7 +42,7 @@ export function Studio() {
   const steps: { icon: IconName; title: string; note: string; tag: string }[] = [
     { icon: "search", title: "Name search", note: `Checked with ${state.name}`, tag: "Included" },
     { icon: "file", title: "Articles filed", note: `About ${pkg.days} business days`, tag: "Included" },
-    { icon: "id", title: "EIN from the IRS", note: "After the state approves", tag: pkgId === "essential" ? "+$75" : "Included" },
+    { icon: "id", title: "EIN from the IRS", note: "After the state approves", tag: pkgId === "essential" ? `+${usd(prices.ein)}` : "Included" },
   ];
 
   return (

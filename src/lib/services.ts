@@ -1,3 +1,5 @@
+import { packages, prices, usd } from "./packages";
+
 export type Service = {
   slug: string;
   name: string;
@@ -14,7 +16,7 @@ export const services: Service[] = [
   {
     slug: "llc-formation",
     name: "LLC formation",
-    price: "From $99 plus the state fee",
+    price: `From ${usd(packages[0].price)} plus the state fee`,
     short: "We check the name, prepare the articles and file them with the state.",
     answer: "To form an LLC, you file articles of organization with a state and pay its fee. We prepare the form from your answers, check it and send it in.",
     get: ["Name search in your state", "Articles prepared and filed", "Certificate of formation", "Operating agreement template", "Digital copies of every document"],
@@ -28,12 +30,12 @@ export const services: Service[] = [
   {
     slug: "registered-agent",
     name: "Registered agent",
-    price: "First year included, then $50 a year",
+    price: `First year included, then ${usd(prices.agentYear)} a year`,
     short: "A person or company in your state who accepts legal and state mail.",
     answer: "A registered agent receives legal notices and state mail for your LLC at a street address in the state where it is formed. Every state requires one.",
     get: ["Agent in the state you form in", "Notices passed on to you", "First year in every package"],
     steps: ["Order any package", "The agent is named in your articles", "Mail for your LLC goes to the agent", "You receive a notice"],
-    good: "The service renews yearly at $50. We remind you first, and you can move to another agent.",
+    good: `The service renews yearly at ${usd(prices.agentYear)}. We remind you first, and you can move to another agent.`,
     faqs: [
       { q: "Can I be my own agent?", a: "Usually, if you have a street address in the state and are there during business hours. Your address becomes part of the public record." },
     ],
@@ -41,7 +43,7 @@ export const services: Service[] = [
   {
     slug: "ein",
     name: "EIN (tax ID)",
-    price: "$75, or included from Enhanced",
+    price: `${usd(prices.ein)}, or included from Enhanced`,
     short: "The number the IRS uses for your company. Banks usually ask for it.",
     answer: "An EIN is a nine-digit number the IRS gives a business. You use it for taxes, hiring and most bank applications.",
     get: ["Form SS-4 prepared from your answers", "Application sent to the IRS by fax", "EIN confirmation document"],
@@ -55,7 +57,7 @@ export const services: Service[] = [
   {
     slug: "itin",
     name: "ITIN",
-    price: "$225",
+    price: usd(prices.itin),
     short: "A personal tax number for people who can't get a Social Security number.",
     answer: "An ITIN is a personal tax number from the IRS for people who must file US taxes but can't get a Social Security number. It is separate from your company's EIN.",
     get: ["Form W-7 prepared", "A list of the documents you need", "Help with IRS follow-up letters"],
@@ -66,7 +68,7 @@ export const services: Service[] = [
   {
     slug: "business-address",
     name: "Business address",
-    price: "First year included, then $25 or $55 a year",
+    price: `First year included, then ${usd(prices.sharedAddressYear)} or ${usd(prices.uniqueAddressYear)} a year`,
     short: "A US mailing address for your company, shared or unique.",
     answer: "A business address gives your LLC a US mailing address, so you don't have to use your home. Choose a shared address or one that is only yours.",
     get: ["Shared address in Essential and Enhanced", "Unique address in Elite and Pro", "First year in every package"],
@@ -77,7 +79,7 @@ export const services: Service[] = [
   {
     slug: "yearly-renewals",
     name: "Yearly renewals",
-    price: "$25 service fee plus the state's fee",
+    price: `${usd(prices.serviceYear)} service fee plus the state's fee`,
     short: "Deadline reminders and help with the report your state asks for.",
     answer: "Most states want a report, a fee or both to keep an LLC active. We remind you before the deadline and can prepare the filing.",
     get: ["Reminders before each deadline", "The state report prepared", "The full cost shown before you agree"],
@@ -94,6 +96,6 @@ export const homeFaqs = [
   { q: "How long does an LLC take?", a: "Our packages estimate 15 to 25 business days, depending on which you choose. States work at their own speed, so treat it as an estimate." },
   { q: "Do I need to live in the US?", a: "No. People outside the US can own an LLC. Your tax filings will be different, so speak to a US accountant before you start trading." },
   { q: "Will you open a bank account for me?", a: "No. Elite and Pro include video guides, and you apply yourself. The bank decides, and we can't promise approval." },
-  { q: "What renews after the first year?", a: "The registered agent is $50, a mailing address is $25 or $55, and our service fee is $25. Your state may charge its own fee. A phone number renews separately." },
+  { q: "What renews after the first year?", a: `The registered agent is ${usd(prices.agentYear)}, a mailing address is ${usd(prices.sharedAddressYear)} or ${usd(prices.uniqueAddressYear)}, and our service fee is ${usd(prices.serviceYear)}. Your state may charge its own fee. A phone number renews separately.` },
   { q: "Are you a law firm?", a: "No. We prepare and file documents from the information you give us. We can't give legal or tax advice." },
 ];

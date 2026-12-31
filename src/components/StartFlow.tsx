@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { entities, getEntity, type EntityId } from "@/lib/entities";
 import { emptyOrder, errorsFor, industries, parseOrder, priceOrder, stepFields, validate, type Errors, type Order } from "@/lib/order";
-import { extras, getPackage, packages, renewals, usd } from "@/lib/packages";
+import { extras, getPackage, packages, prices, renewals, usd } from "@/lib/packages";
 import { getState, states } from "@/lib/states";
 import { Field } from "./Field";
 import { OwnersStep } from "./OwnersStep";
@@ -258,7 +258,7 @@ function Flow({ params, account, countries, draft }: Props & { params: Params })
                 <fieldset className="space-y-3">
                   <legend className="sr-only">Business address</legend>
                   {([
-                    ["ours", "Use the address in my package", `${price.pkg.addressRenewal === 25 ? "A shared" : "Your own"} US mailing address, free for the first year.`],
+                    ["ours", "Use the address in my package", `${price.pkg.addressRenewal === prices.sharedAddressYear ? "A shared" : "Your own"} US mailing address, free for the first year.`],
                     ["own", "Use my own address", "A street address, not a PO box. States usually publish it, and some want one inside the US."],
                   ] as const).map(([v, title, note]) => (
                     <label key={v} className="flex cursor-pointer gap-4 rounded-[20px] bg-white/55 p-5 shadow-[inset_0_0_0_1px_#fff] has-checked:bg-white has-checked:shadow-[inset_0_0_0_1.5px_#0d0f0e] has-focus-visible:outline-3 has-focus-visible:outline-[#1d6fb8]">

@@ -1,4 +1,13 @@
 /** Prices in US dollars, before the state fee. Edit here and every page updates. */
+export const prices = {
+  ein: 90,
+  itin: 270,
+  agentYear: 60,
+  sharedAddressYear: 30,
+  uniqueAddressYear: 66,
+  serviceYear: 30,
+} as const;
+
 export type PackageId = "essential" | "enhanced" | "elite" | "pro";
 
 export type Package = {
@@ -17,10 +26,10 @@ export const packages: Package[] = [
   {
     id: "essential",
     name: "Essential",
-    price: 99,
+    price: 119,
     summary: "The filing, an agent and an address.",
     days: "20 to 25",
-    addressRenewal: 25,
+    addressRenewal: prices.sharedAddressYear,
     highlights: [
       "Articles prepared and filed",
       "Registered agent for a year",
@@ -31,10 +40,10 @@ export const packages: Package[] = [
   {
     id: "enhanced",
     name: "Enhanced",
-    price: 150,
+    price: 180,
     summary: "Adds the tax ID most owners need next.",
     days: "20 to 22",
-    addressRenewal: 25,
+    addressRenewal: prices.sharedAddressYear,
     recommended: true,
     highlights: [
       "Everything in Essential",
@@ -46,10 +55,10 @@ export const packages: Package[] = [
   {
     id: "elite",
     name: "Elite",
-    price: 222,
+    price: 266,
     summary: "Your own address and printed papers.",
     days: "18 to 20",
-    addressRenewal: 55,
+    addressRenewal: prices.uniqueAddressYear,
     highlights: [
       "Everything in Enhanced",
       "Unique mailing address for a year",
@@ -60,10 +69,10 @@ export const packages: Package[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 333,
+    price: 400,
     summary: "Priority filing and payment setup guides.",
     days: "15 to 18",
-    addressRenewal: 55,
+    addressRenewal: prices.uniqueAddressYear,
     highlights: [
       "Everything in Elite",
       "Priority submission",
@@ -73,20 +82,20 @@ export const packages: Package[] = [
   },
 ];
 
-export const renewals = { agent: 50, service: 25 } as const;
+export const renewals = { agent: prices.agentYear, service: prices.serviceYear } as const;
 
 export const extras = [
   {
     id: "ein",
     name: "EIN application",
-    price: 75,
+    price: prices.ein,
     detail: "We send Form SS-4 to the IRS by fax. Already part of Enhanced, Elite and Pro.",
     includedIn: ["enhanced", "elite", "pro"] as PackageId[],
   },
   {
     id: "itin",
     name: "ITIN application",
-    price: 225,
+    price: prices.itin,
     detail: "A personal tax number for owners who can't get a Social Security number.",
     includedIn: [] as PackageId[],
   },
@@ -116,7 +125,7 @@ export const comparison: { group: string; rows: { label: string; cells: [Cell, C
   {
     group: "Tax ID and documents",
     rows: [
-      { label: "EIN application and confirmation", cells: ["+$75", true, true, true] },
+      { label: "EIN application and confirmation", cells: [`+$${prices.ein}`, true, true, true] },
       { label: "Operating agreement template", cells: [true, true, true, true] },
       { label: "Banking resolution template", cells: [true, true, true, true] },
       { label: "Printed documents", cells: [false, false, true, true] },

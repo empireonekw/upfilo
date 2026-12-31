@@ -5,7 +5,7 @@ import { Faq } from "@/components/Faq";
 import { PageHead } from "@/components/PageHead";
 import { PriceExplorer } from "@/components/PriceExplorer";
 import { Title } from "@/components/Title";
-import { comparison, packages, renewals, usd } from "@/lib/packages";
+import { comparison, packages, prices, renewals, usd } from "@/lib/packages";
 import { homeFaqs } from "@/lib/services";
 
 export const metadata: Metadata = { title: "LLC packages and pricing", description: "Compare four LLC packages, see the total with your state's fee, and check what renews next year." };
@@ -15,7 +15,7 @@ const gap = "pb-[clamp(56px,7.5vw,104px)]";
 export default function Pricing() {
   const renews = [
     { what: "Registered agent", price: usd(renewals.agent), note: "Every package" },
-    { what: "Mailing address", price: "$25 or $55", note: "Shared or unique" },
+    { what: "Mailing address", price: `${usd(prices.sharedAddressYear)} or ${usd(prices.uniqueAddressYear)}`, note: "Shared or unique" },
     { what: "Our service fee", price: usd(renewals.service), note: "Alerts and support" },
   ];
   return (
