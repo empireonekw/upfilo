@@ -1,7 +1,8 @@
 import "server-only";
 import { betterAuth } from "better-auth";
+import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError, createAuthMiddleware } from "better-auth/api";
-import { getMigrations } from "better-auth/db/migration";
+import type { Db } from "mongodb";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { checkPassword, checkProfile, isEmail, MIN_PASSWORD, TERMS_VERSION } from "@/lib/account";
@@ -13,11 +14,11 @@ import { adoptOrders } from "./records";
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 const refuse = (message: string) => new APIError("BAD_REQUEST", { message, code: "INVALID_DETAILS" });
 
-function create() {
+function create(db: Db) {
   return betterAuth({
     appName: site.name,
     baseURL: site.url,
-    database: getDb(),
+    database: mongodbAdapter(db),
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
@@ -106,17 +107,9 @@ function create() {
 type Auth = ReturnType<typeof create>;
 const holder = globalThis as unknown as { upfiloAuth?: Promise<Auth> };
 
-async function open() {
-  const auth = create();
-  // Creates missing tables and columns. It never removes any.
-  const { runMigrations } = await getMigrations(auth.options);
-  await runMigrations();
-  return auth;
-}
-
 /** Opened on first use, so building the site never touches the database. */
 export function getAuth(): Promise<Auth> {
-  holder.upfiloAuth ??= open().catch((error) => {
+  holder.upfiloAuth ??= getDb().then(create).catch((error) => {
     holder.upfiloAuth = undefined;
     throw error;
   });
@@ -132,7 +125,7 @@ export async function getSession() {
 export async function requireUser(next = "/account") {
   const session = await getSession();
   if (!session) redirect(`/login?next=${encodeURIComponent(next)}`);
-  adoptOrders(session.user.id, session.user.email);
+  await adoptOrders(session.user.id, session.user.email);
   return session.user;
 }
 

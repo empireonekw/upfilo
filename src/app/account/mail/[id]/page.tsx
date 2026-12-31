@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Letter" };
 export default async function Letter({ params }: PageProps<"/account/mail/[id]">) {
   const { id } = await params;
   const user = await requireUser(`/account/mail/${id}`);
-  const mail = mailById(id);
+  const mail = await mailById(id);
   if (!mail || mail.userId !== user.id) notFound();
   return (
     <>

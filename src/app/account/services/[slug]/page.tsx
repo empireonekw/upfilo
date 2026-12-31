@@ -16,7 +16,7 @@ export default async function OrderService({ params, searchParams }: PageProps<"
   const item = getCatalogItem((await params).slug);
   if (!item) notFound();
   const user = await requireUser(`/account/services/${item.slug}`);
-  const companies = companiesFor(user.id).filter((c) => c.status !== "closed").map(({ id, name, state }) => ({ id, name, state }));
+  const companies = (await companiesFor(user.id)).filter((c) => c.status !== "closed").map(({ id, name, state }) => ({ id, name, state }));
   const wanted = (await searchParams).company;
   return (
     <>

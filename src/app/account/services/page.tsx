@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Order a service" };
 export default async function Services({ searchParams }: PageProps<"/account/services">) {
   const user = await requireUser("/account/services");
   const { company: wanted } = await searchParams;
-  const company = typeof wanted === "string" ? ownCompany(user.id, wanted) : null;
+  const company = typeof wanted === "string" ? await ownCompany(user.id, wanted) : null;
   return (
     <>
       <PageTitle title="Services">{company ? `For ${company.name}.` : "For companies you formed here or anywhere else."} Where no price is shown, we quote first and you decide.</PageTitle>

@@ -12,9 +12,7 @@ export const metadata: Metadata = { title: "Your account" };
 
 export default async function AccountPage() {
   const user = await requireUser();
-  const tasks = tasksFor(user.id);
-  const companies = companiesFor(user.id);
-  const orders = ordersFor(user.id);
+  const [tasks, companies, orders] = await Promise.all([tasksFor(user.id), companiesFor(user.id), ordersFor(user.id)]);
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-5">

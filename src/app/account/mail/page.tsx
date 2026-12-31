@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Mailbox" };
 
 export default async function Mailbox() {
   const user = await requireUser("/account/mail");
-  const mail = mailFor(user.id);
-  const addresses = companiesFor(user.id).filter((c) => c.address);
+  const mail = await mailFor(user.id);
+  const addresses = (await companiesFor(user.id)).filter((c) => c.address);
   return (
     <>
       <PageTitle title="Mailbox">Letters that reach your registered agent or business address.</PageTitle>

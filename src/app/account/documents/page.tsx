@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Documents" };
 export default async function Documents({ searchParams }: PageProps<"/account/documents">) {
   const user = await requireUser("/account/documents");
   const q = await searchParams;
-  const companies = companiesFor(user.id).map(({ id, name, state }) => ({ id, name, state }));
-  const docs = documentsFor(user.id);
+  const companies = (await companiesFor(user.id)).map(({ id, name, state }) => ({ id, name, state }));
+  const docs = await documentsFor(user.id);
   const ours = docs.filter((d) => d.source === "staff");
   const yours = docs.filter((d) => d.source === "customer");
   const chosen = companies.find((c) => c.id === q.company)?.id;

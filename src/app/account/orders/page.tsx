@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Orders" };
 export default async function Orders({ searchParams }: PageProps<"/account/orders">) {
   const user = await requireUser("/account/orders");
   const q = String((await searchParams).q ?? "").trim().toLowerCase();
-  const all = ordersFor(user.id);
+  const all = await ordersFor(user.id);
   const orders = q ? all.filter((o) => `${o.reference} ${o.companyName} ${orderTitle(o)}`.toLowerCase().includes(q)) : all;
   return (
     <>

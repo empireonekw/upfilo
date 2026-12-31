@@ -14,16 +14,16 @@ export async function POST(request: Request) {
   const asTemplate = form.get("as") === "template";
   if ((asStaff || asTemplate) && !isStaff(user)) return refuse("Not found.", 404);
 
-  const company = companyById(text(form.get("company")));
+  const company = await companyById(text(form.get("company")));
   if (!asTemplate && (!company || (!asStaff && company.userId !== user.id))) return refuse("Some details need fixing.", 422, { company: "Choose a company." });
   const kind = text(form.get("kind"));
   if (!asTemplate && !Object.hasOwn(asStaff ? staffKinds : customerKinds, kind)) return refuse("Some details need fixing.", 422, { kind: "Choose what this file is." });
-  if (!asTemplate && !asStaff && companyDocuments(company!.id).filter((d) => d.source === "customer").length >= 40) return refuse("This company already has 40 uploads. Remove one first.", 409);
+  if (!asTemplate && !asStaff && (await companyDocuments(company!.id)).filter((d) => d.source === "customer").length >= 40) return refuse("This company already has 40 uploads. Remove one first.", 409);
 
   const file = await checkFile(form.get("file"), asStaff || asTemplate);
   if ("error" in file) return refuse(file.error, 422, { file: file.error });
   const id = newId("doc");
   writeDocument(id, file.content);
-  addDocument({ id, companyId: asTemplate ? null : company!.id, source: asTemplate ? "template" : asStaff ? "staff" : "customer", kind: asTemplate ? "template" : kind, name: file.name, mime: file.mime, size: file.content.length });
+  await addDocument({ id, companyId: asTemplate ? null : company!.id, source: asTemplate ? "template" : asStaff ? "staff" : "customer", kind: asTemplate ? "template" : kind, name: file.name, mime: file.mime, size: file.content.length });
   return Response.json({ id }, { status: 201 });
 }

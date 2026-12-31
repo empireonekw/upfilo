@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   if (!isStaff(await caller(request))) return refuse("Not found.", 404);
   const form = await readForm(request, MAX_FILE);
   if (!form) return refuse("Choose a file under 10 MB.", 413);
-  const company = companyById(text(form.get("company")));
+  const company = await companyById(text(form.get("company")));
   if (!company) return refuse("Not found.", 404);
 
   const m = { subject: text(form.get("subject"), 160), sender: text(form.get("sender"), 160), note: text(form.get("note"), 1000), receivedOn: text(form.get("receivedOn"), 10) };
@@ -28,9 +28,9 @@ export async function POST(request: Request) {
   if (file && "content" in file) {
     documentId = newId("doc");
     writeDocument(documentId, file.content);
-    addDocument({ id: documentId, companyId: company.id, source: "mail", kind: "mail", name: file.name, mime: file.mime, size: file.content.length });
+    await addDocument({ id: documentId, companyId: company.id, source: "mail", kind: "mail", name: file.name, mime: file.mime, size: file.content.length });
   }
-  const id = addMail({ companyId: company.id, ...m, documentId });
+  const id = await addMail({ companyId: company.id, ...m, documentId });
   const user = company.userId ? await (await (await getAuth()).$context).internalAdapter.findUserById(company.userId) : null;
   try {
     // The email says that mail arrived, not what it says.

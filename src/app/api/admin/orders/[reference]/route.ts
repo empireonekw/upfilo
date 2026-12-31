@@ -9,7 +9,7 @@ import { orderByReference, orderTitle, setStatus, updateCompany, companyById } f
 /** Staff only: move an order along, or save the facts about its company. */
 export async function POST(request: Request, { params }: RouteContext<"/api/admin/orders/[reference]">) {
   if (!isStaff(await caller(request))) return refuse("Not found.", 404);
-  const order = orderByReference((await params).reference);
+  const order = await orderByReference((await params).reference);
   const body = await readJson(request);
   if (!order || !body) return refuse("Not found.", 404);
 
@@ -19,7 +19,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/admi
     if (!Number.isFinite(total) || total < 0 || total > 100_000) return refuse("Some details need fixing.", 422, { total: "Enter an amount in dollars." });
     const note = text(body.note, 1000);
     if (body.status === "attention" && !note) return refuse("Some details need fixing.", 422, { note: "Say what you need from the customer." });
-    setStatus(order.reference, body.status, note, Math.round(total * 100) / 100);
+    await setStatus(order.reference, body.status, note, Math.round(total * 100) / 100);
 
     const email = order.order?.email ?? (await accountEmail(order.userId));
     let emailed = false;
@@ -35,7 +35,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/admi
   }
 
   if (body.action === "company") {
-    const company = companyById(order.companyId)!;
+    const company = (await companyById(order.companyId))!;
     const errors: Record<string, string> = {};
     const day = (k: string) => { const v = text(body[k], 10); if (v && !isDay(v)) errors[k] = "Enter a real date."; return v || null; };
     const facts = {
@@ -45,7 +45,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/admi
     };
     if (facts.ein && !/^\d{2}-\d{7}$/.test(facts.ein)) errors.ein = "Write it like 12-3456789.";
     if (Object.keys(errors).length) return refuse("Some details need fixing.", 422, errors);
-    updateCompany(company.id, facts);
+    await updateCompany(company.id, facts);
     return Response.json({ message: "Company details saved." });
   }
   return refuse("Unknown action.");

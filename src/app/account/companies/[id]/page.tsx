@@ -13,10 +13,10 @@ export const metadata: Metadata = { title: "Company" };
 export default async function CompanyPage({ params }: PageProps<"/account/companies/[id]">) {
   const { id } = await params;
   const user = await requireUser(`/account/companies/${id}`);
-  const company = ownCompany(user.id, id);
+  const company = await ownCompany(user.id, id);
   if (!company) notFound();
-  const orders = ordersFor(user.id).filter((o) => o.companyId === id);
-  const docs = companyDocuments(id);
+  const orders = (await ordersFor(user.id)).filter((o) => o.companyId === id);
+  const docs = await companyDocuments(id);
   const formation = orders.find((o) => o.order)?.order;
   return (
     <>

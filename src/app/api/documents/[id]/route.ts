@@ -8,9 +8,9 @@ const missing = () => refuse("That file doesn't exist.", 404);
 export async function GET(request: Request, { params }: RouteContext<"/api/documents/[id]">) {
   const user = await caller(request);
   if (!user) return refuse("Log in to open this file.", 401);
-  const doc = documentById((await params).id);
+  const doc = await documentById((await params).id);
   if (!doc) return missing();
-  const allowed = doc.source === "template" || isStaff(user) || (doc.companyId && companyById(doc.companyId)?.userId === user.id);
+  const allowed = doc.source === "template" || isStaff(user) || (doc.companyId && (await companyById(doc.companyId))?.userId === user.id);
   const content = allowed ? readDocument(doc.id) : null;
   if (!content) return missing();
   return new Response(new Uint8Array(content), {
@@ -24,11 +24,11 @@ export async function GET(request: Request, { params }: RouteContext<"/api/docum
 /** Customers can remove what they uploaded. Staff can remove anything except scanned mail. */
 export async function DELETE(request: Request, { params }: RouteContext<"/api/documents/[id]">) {
   const user = await caller(request);
-  const doc = documentById((await params).id);
+  const doc = await documentById((await params).id);
   if (!user || !doc || doc.source === "mail") return missing();
-  const own = doc.source === "customer" && doc.companyId && companyById(doc.companyId)?.userId === user.id;
+  const own = doc.source === "customer" && doc.companyId && (await companyById(doc.companyId))?.userId === user.id;
   if (!own && !isStaff(user)) return missing();
-  removeDocument(doc.id);
+  await removeDocument(doc.id);
   deleteDocument(doc.id);
   return new Response(null, { status: 204 });
 }

@@ -15,10 +15,10 @@ export const metadata: Metadata = { title: "Order", robots: { index: false } };
 export default async function StaffOrder({ params }: PageProps<"/admin/orders/[reference]">) {
   await requireStaff();
   const { reference } = await params;
-  const order = orderByReference(reference);
+  const order = await orderByReference(reference);
   if (!order) notFound();
-  const company = companyById(order.companyId)!;
-  const docs = companyDocuments(company.id);
+  const company = (await companyById(order.companyId))!;
+  const [docs, events] = await Promise.all([companyDocuments(company.id), eventsFor(reference)]);
   return (
     <div className="wrap pt-8 pb-24">
       <p className="mb-3"><Link href="/admin" className="link">All orders</Link></p>
@@ -38,7 +38,7 @@ export default async function StaffOrder({ params }: PageProps<"/admin/orders/[r
           <section className="card p-6"><h2 className="title-md mb-5">Update the order</h2><StatusForm reference={reference} status={order.status} total={order.total} /></section>
           <section className="card p-6"><h2 className="title-md mb-5">Add a finished document</h2><UploadForm as="staff" companies={[{ id: company.id, name: company.name, state: company.state }]} /></section>
           <section className="card p-6"><h2 className="title-md mb-5">Add mail</h2><MailForm company={company.id} /></section>
-          <section className="card p-6"><h2 className="title-md">History</h2><ul className="mt-3 space-y-2">{eventsFor(reference).map((e, i) => <li key={i} className="rounded-xl bg-ground px-4 py-3">{statusInfo[e.status].label}, {niceDate(e.createdAt)}{e.note && <span className="block text-[15px] text-muted">{e.note}</span>}</li>)}</ul></section>
+          <section className="card p-6"><h2 className="title-md">History</h2><ul className="mt-3 space-y-2">{events.map((e, i) => <li key={i} className="rounded-xl bg-ground px-4 py-3">{statusInfo[e.status].label}, {niceDate(e.createdAt)}{e.note && <span className="block text-[15px] text-muted">{e.note}</span>}</li>)}</ul></section>
         </div>
       </div>
     </div>

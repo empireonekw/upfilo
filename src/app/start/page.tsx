@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Start your business", description: "
 export default async function Start({ searchParams }: PageProps<"/start">) {
   const user = (await getSession())?.user;
   const account = user ? { firstName: user.firstName, lastName: user.lastName, email: user.email, phone: user.phone ?? "", country: countryName(user.country) } : null;
-  const draft = user && (await searchParams).resume ? draftFor(user.id) : null;
+  const draft = user && (await searchParams).resume ? await draftFor(user.id) : null;
   const countries = listCountries().map((c) => ({ value: c.name, label: c.name, tag: c.code }));
   return (
     <Suspense fallback={<p className="wrap band text-lg">Loading your order…</p>}>

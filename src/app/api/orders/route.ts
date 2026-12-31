@@ -20,6 +20,6 @@ export async function POST(request: Request) {
   const reference = newReference();
   // The account comes from the session, never from the request body.
   const session = await getSession();
-  saveFormation(reference, session?.user.id ?? null, price.total, order);
+  await saveFormation(reference, session?.user.id ?? null, price.total, order);
   return Response.json({ reference, total: price.total }, { status: 201 });
 }

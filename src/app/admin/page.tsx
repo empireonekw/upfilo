@@ -14,9 +14,8 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const query = await searchParams;
   const q = String(query.q ?? "").trim().toLowerCase();
   const status = isStatus(query.status) ? query.status : null;
-  const all = allOrders();
+  const [all, docs] = await Promise.all([allOrders(), templates()]);
   const shown = all.filter((o) => (!status || o.status === status) && (!q || `${o.reference} ${o.companyName} ${orderTitle(o)} ${o.order?.email ?? ""}`.toLowerCase().includes(q)));
-  const docs = templates();
   return (
     <div className="wrap pt-8 pb-24">
       <PageTitle title="Staff area" action={<Link href="/account" className="link">Your own account</Link>}>Open an order to update it, add documents or send mail.</PageTitle>

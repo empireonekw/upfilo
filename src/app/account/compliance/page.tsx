@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Deadlines" };
 
 export default async function Compliance() {
   const user = await requireUser("/account/compliance");
-  const companies = companiesFor(user.id);
+  const companies = await companiesFor(user.id);
   return (
     <>
       <PageTitle title="Deadlines">The next yearly state report for each company. Federal and state tax returns are separate, so ask your accountant about those.</PageTitle>

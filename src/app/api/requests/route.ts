@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     if (!state) errors.companyState = "Choose a state.";
     if (name && entity && state) company = { name, entity: entity.id, state: state.code };
   } else {
-    const own = ownCompany(user.id, companyId);
+    const own = await ownCompany(user.id, companyId);
     if (own) company = { id: own.id };
     else errors.company = "Choose a company.";
   }
@@ -42,6 +42,6 @@ export async function POST(request: Request) {
   if (!ordersOpen()) return closed();
 
   const reference = newReference();
-  saveService({ reference, userId: user.id, slug: item.slug, total: item.price ?? 0, data: { name: item.name, answers }, company });
+  await saveService({ reference, userId: user.id, slug: item.slug, total: item.price ?? 0, data: { name: item.name, answers }, company });
   return Response.json({ reference }, { status: 201 });
 }

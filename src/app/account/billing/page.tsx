@@ -4,13 +4,13 @@ import { niceDate } from "@/lib/dates";
 import { priceOrder, usd } from "@/lib/order";
 import { renewals } from "@/lib/packages";
 import { requireUser } from "@/server/auth";
-import { companyById, ordersFor } from "@/server/records";
+import { companiesFor, ordersFor } from "@/server/records";
 
 export const metadata: Metadata = { title: "Billing" };
 
 export default async function Billing() {
   const user = await requireUser("/account/billing");
-  const orders = ordersFor(user.id);
+  const [orders, companies] = await Promise.all([ordersFor(user.id), companiesFor(user.id)]);
   const yearly = orders.filter((o) => o.order && o.status !== "cancelled");
   return (
     <>
@@ -21,7 +21,7 @@ export default async function Billing() {
         <ul className="grid gap-3.5 md:grid-cols-2">
           {yearly.map((o) => {
             const price = priceOrder(o.order!);
-            const renews = companyById(o.companyId)?.agentRenews;
+            const renews = companies.find((c) => c.id === o.companyId)?.agentRenews;
             return price && (
               <li key={o.reference} className="card p-6">
                 <p className="text-lg break-words">{o.companyName}</p>

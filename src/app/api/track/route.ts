@@ -18,11 +18,11 @@ export async function POST(request: Request) {
   const email = text(body?.email, 200).toLowerCase();
   if (!reference || !email) return refuse("Enter your order reference and email address.");
   if (tooMany(email) || tooMany(reference)) return refuse("Too many tries. Wait ten minutes and try again.", 429);
-  const order = orderByReference(reference);
+  const order = await orderByReference(reference);
   // The same answer for a wrong reference and a wrong email, so neither can be guessed.
   if (!order?.order || order.order.email.toLowerCase() !== email) return refuse("We can't find an order with that reference and email address.", 404);
   return Response.json({
     reference: order.reference, title: orderTitle(order), status: order.status, createdAt: order.createdAt,
-    events: eventsFor(reference).map((e) => ({ createdAt: e.createdAt, label: statusInfo[e.status].label })),
+    events: (await eventsFor(reference)).map((e) => ({ createdAt: e.createdAt, label: statusInfo[e.status].label })),
   });
 }

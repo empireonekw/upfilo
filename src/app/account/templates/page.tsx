@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Templates" };
 
 export default async function Templates() {
   await requireUser("/account/templates");
-  const docs = templates();
+  const docs = await templates();
   return (
     <>
       <PageTitle title="Templates">Blank papers to edit for your company. They aren&apos;t written for your situation, so ask a lawyer to check anything important.</PageTitle>

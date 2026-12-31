@@ -32,7 +32,7 @@ Sign-up, login, email confirmation and password reset use Better Auth
 
 - On your computer no email is sent. Open `/dev-inbox` to see each message.
 - `.env.local` holds the secret that signs sessions. Keep it private.
-- Accounts and orders are kept in `.data/upfilo.db`. Back it up, and never commit it.
+- Accounts and orders are kept in MongoDB (`src/server/db.ts`). On your computer, `npm run dev` starts one and keeps its data in `.data/mongo`. It downloads MongoDB the first time.
 - Field rules are in `src/lib/account.ts`.
 
 ## Customer dashboard and staff area
@@ -45,7 +45,7 @@ To open `/admin`, add your account's email to `.env.local` and restart the site:
 
     ADMIN_EMAILS=you@example.com
 
-- Uploads are encrypted and kept in `.data/documents`. Back them up with the database.
+- Uploads are encrypted and kept in `.data/documents`, not in the database. Back them up too.
 - Set `DOCUMENTS_KEY` before going live, and store a copy somewhere safe.
 - Corporations and nonprofits show "To confirm" for the state fee. `states.ts` only has LLC fees.
 
@@ -54,6 +54,16 @@ To open `/admin`, add your account's email to `.env.local` and restart the site:
 `src/app/api/orders/route.ts` checks each order and works out the total again. In
 development it saves the order to the database, linked to the logged-in account.
 In production it refuses orders (status 503) until you connect payments.
+
+## Server
+
+upfilo.com runs as PM2 app `upfilo` behind nginx, with its own database on the server's MongoDB.
+
+    git clone https://github.com/empireonekw/upfilo.git /www/wwwroot/upfilo
+    bash /www/wwwroot/upfilo/scripts/server/setup.sh     # once, safe to repeat
+    bash /www/wwwroot/upfilo/scripts/deploy.sh           # every update
+
+Passwords and secrets are made on the server and kept in `/root/.upfilo-secrets`. Settings are in `.env.local` there.
 
 ## Before launch
 
@@ -64,8 +74,6 @@ In production it refuses orders (status 503) until you connect payments.
 - [ ] Terms, privacy and refund pages replaced by a US business lawyer
 - [ ] Fill in the settings listed in `.env.example` on your host
 - [ ] Send a real test email. The Resend connection has not been tried with a live key
-- [ ] Host on a server with a permanent disk, or move `src/server/db.ts` to PostgreSQL (needed for Vercel)
-- [ ] Have the host overwrite the `x-forwarded-for` header, which login limits rely on
 - [ ] Stripe, order emails and spam protection
 - [ ] Partner confirms it can file corporations and nonprofits, and gives prices for every "Quote first" service
 - [ ] A lawyer checks how passports and IDs are collected, stored and deleted

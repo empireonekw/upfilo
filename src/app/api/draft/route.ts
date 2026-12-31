@@ -9,13 +9,13 @@ export async function PUT(request: Request) {
   const order = parseOrder(body?.order);
   const step = Number(body?.step);
   if (!order || !Number.isInteger(step) || step < 0 || step >= stepFields.length) return refuse("The order could not be read.");
-  saveDraft(user.id, step, { ...order, agreeDetails: false, agreeRenewal: false });
+  await saveDraft(user.id, step, { ...order, agreeDetails: false, agreeRenewal: false });
   return new Response(null, { status: 204 });
 }
 
 export async function DELETE(request: Request) {
   const user = await caller(request);
   if (!user) return refuse("Log in first.", 401);
-  deleteDraft(user.id);
+  await deleteDraft(user.id);
   return new Response(null, { status: 204 });
 }

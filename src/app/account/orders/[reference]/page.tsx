@@ -15,9 +15,9 @@ export const metadata: Metadata = { title: "Order" };
 export default async function OrderPage({ params }: PageProps<"/account/orders/[reference]">) {
   const { reference } = await params;
   const user = await requireUser(`/account/orders/${reference}`);
-  const order = orderByReference(reference);
+  const order = await orderByReference(reference);
   if (!order || order.userId !== user.id) notFound();
-  const events = eventsFor(reference);
+  const events = await eventsFor(reference);
   const note = events[0]?.note;
   return (
     <>
