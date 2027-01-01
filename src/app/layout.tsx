@@ -14,6 +14,12 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, type: "website" },
 };
 
+/** Gives search engines the same contact details the footer shows. */
+const organization = JSON.stringify({
+  "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, telephone: site.phone.dial,
+  address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.zip, addressCountry: site.address.country },
+}).replace(/</g, "\\u003c");
+
 export const viewport: Viewport = { themeColor: "#eceeeb" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organization }} />
       </body>
     </html>
   );

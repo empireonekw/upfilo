@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { site } from "@/lib/site";
+import { addressLine, site } from "@/lib/site";
 
 /** Starting drafts only. Have a US business lawyer replace them before launch. */
 const docs: Record<string, { title: string; sections: [string, string][] }> = {
@@ -19,7 +19,7 @@ const docs: Record<string, { title: string; sections: [string, string][] }> = {
       ["What we collect", "The company and contact details you enter in an order. The order form does not ask for a Social Security number, passport or card number."],
       ["Why we use it", "To prepare and file your documents, answer you and remind you of deadlines."],
       ["Who receives it", "The state, the IRS and the providers needed for your order. Many states publish parts of a company filing."],
-      ["Your choices", `Email ${site.email} to see, correct or delete information we hold, unless the law requires us to keep it.`],
+      ["Your choices", `${site.email ? `Email ${site.email}` : `Call ${site.phone.shown} or write to ${site.name}, ${addressLine}`} to see, correct or delete information we hold, unless the law requires us to keep it.`],
     ],
   },
   refunds: {

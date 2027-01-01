@@ -10,7 +10,7 @@ Next.js 16, TypeScript and Tailwind CSS 4.
 
 | What | File |
 |---|---|
-| Brand name, email, menu | `src/lib/site.ts` |
+| Brand name, phone, address, email, menu | `src/lib/site.ts` |
 | Packages, prices, renewals, extras | `src/lib/packages.ts` |
 | State fees and state guides | `src/lib/states.ts` |
 | Service pages and FAQs | `src/lib/services.ts` |
@@ -78,4 +78,4 @@ Passwords and secrets are made on the server and kept in `/root/.upfilo-secrets`
 - [ ] Partner confirms it can file corporations and nonprofits, and gives prices for every "Quote first" service
 - [ ] A lawyer checks how passports and IDs are collected, stored and deleted
 - [ ] Virus scanning for uploaded files
-- [ ] Real support email and phone number
+- [ ] Real support email: fill in `email` in `src/lib/site.ts`

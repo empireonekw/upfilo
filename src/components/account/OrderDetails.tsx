@@ -7,9 +7,11 @@ import { Facts } from "./bits";
 export function OrderDetails({ order }: { order: SavedOrder }) {
   if (!order.order) return <Facts rows={order.service!.answers.map((a) => [a.label, a.value])} />;
   const price = priceOrder(order.order);
+  // Prices can change after an order. Then only the saved total is right, so leave the line amounts out.
+  const same = price?.total === order.total;
   return (
     <ul className="mt-4 space-y-2 border-t border-line pt-4">
-      {price?.lines.map((l) => <li key={l.label} className="flex justify-between gap-4"><span>{l.label}</span><span className="tabular-nums">{l.amount === null ? "To confirm" : usd(l.amount)}</span></li>)}
+      {price?.lines.map((l) => <li key={l.label} className="flex justify-between gap-4"><span>{l.label}</span>{same && <span className="tabular-nums">{l.amount === null ? "To confirm" : usd(l.amount)}</span>}</li>)}
     </ul>
   );
 }

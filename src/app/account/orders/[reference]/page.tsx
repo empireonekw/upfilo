@@ -5,7 +5,7 @@ import { amount, Facts, lastStep, PageTitle, Pill, Progress } from "@/components
 import { PrintButton } from "@/components/account/forms";
 import { OrderDetails } from "@/components/account/OrderDetails";
 import { niceDate } from "@/lib/dates";
-import { site } from "@/lib/site";
+import { addressLine, site } from "@/lib/site";
 import { statusInfo } from "@/lib/status";
 import { requireUser } from "@/server/auth";
 import { eventsFor, orderByReference, orderTitle } from "@/server/records";
@@ -33,7 +33,7 @@ export default async function OrderPage({ params }: PageProps<"/account/orders/[
 
       <section className="card mt-3.5 p-6 sm:p-8">
         <h2 className="title-md">Receipt</h2>
-        <Facts rows={[["Reference", order.reference], ["Ordered", niceDate(order.createdAt)], ["From", site.name], ["Ordered by", user.name], ["Company", order.companyName]]} />
+        <Facts rows={[["Reference", order.reference], ["Ordered", niceDate(order.createdAt)], ["From", `${site.name}, ${addressLine}`], ["Phone", site.phone.shown], ["Ordered by", user.name], ["Company", order.companyName]]} />
         <OrderDetails order={order} />
         <p className="mt-5 flex justify-between gap-4 border-t border-line pt-5 text-xl"><span>Total</span><span className="tabular-nums">{amount(order)}</span></p>
         <p className="mt-3 text-[15px] text-muted">This is a test order. No payment was taken.</p>

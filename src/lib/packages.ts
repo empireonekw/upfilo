@@ -1,11 +1,11 @@
 /** Prices in US dollars, before the state fee. Edit here and every page updates. */
 export const prices = {
-  ein: 90,
-  itin: 270,
-  agentYear: 60,
-  sharedAddressYear: 30,
-  uniqueAddressYear: 66,
-  serviceYear: 30,
+  ein: 99,
+  itin: 297,
+  agentYear: 66,
+  sharedAddressYear: 33,
+  uniqueAddressYear: 73,
+  serviceYear: 33,
 } as const;
 
 export type PackageId = "essential" | "enhanced" | "elite" | "pro";
@@ -26,7 +26,7 @@ export const packages: Package[] = [
   {
     id: "essential",
     name: "Essential",
-    price: 119,
+    price: 131,
     summary: "The filing, an agent and an address.",
     days: "20 to 25",
     addressRenewal: prices.sharedAddressYear,
@@ -40,7 +40,7 @@ export const packages: Package[] = [
   {
     id: "enhanced",
     name: "Enhanced",
-    price: 180,
+    price: 198,
     summary: "Adds the tax ID most owners need next.",
     days: "20 to 22",
     addressRenewal: prices.sharedAddressYear,
@@ -55,7 +55,7 @@ export const packages: Package[] = [
   {
     id: "elite",
     name: "Elite",
-    price: 266,
+    price: 293,
     summary: "Your own address and printed papers.",
     days: "18 to 20",
     addressRenewal: prices.uniqueAddressYear,
@@ -69,7 +69,7 @@ export const packages: Package[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 400,
+    price: 440,
     summary: "Priority filing and payment setup guides.",
     days: "15 to 18",
     addressRenewal: prices.uniqueAddressYear,
